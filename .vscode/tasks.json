@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run StudyAI+ (Full Stack)",
+      "type": "shell",
+      "command": "./start.sh",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "group": "studyai"
+      }
+    },
+    {
+      "label": "Run Backend Only (FastAPI)",
+      "type": "shell",
+      "command": "${workspaceFolder}/backend/.venv/bin/python backend/run.py",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "group": "studyai"
+      }
+    },
+    {
+      "label": "Run Frontend Only (Vite)",
+      "type": "shell",
+      "command": "npm --prefix frontend run dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "group": "studyai"
+      }
+    }
+  ]
+}

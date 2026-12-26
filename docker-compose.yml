@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  studyai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: studyai_workspace
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+      - DATABASE_URL=sqlite:////app/backend/data/workspace.db
+      - DEBUG=False
+    volumes:
+      # Mount data volume to preserve your notes, tasks, and DSA progress across container restarts
+      - ./backend/data:/app/backend/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
